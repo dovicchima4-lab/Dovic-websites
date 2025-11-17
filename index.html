@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOP WITH EGO'S BRAND – Female Shoes, Hairs & Slippers</title>
+  <meta name="description" content="SHOP WITH EGO'S BRAND – premium female shoes, hairs (wigs & extensions) and stylish slippers. Affordable luxury, fast customer support, and Nigeria-wide delivery." />
+  <meta name="theme-color" content="#111" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #151821;
+      --muted: #9aa0a6;
+      --text: #eaecef;
+      --brand: #c9a227; /* elegant gold */
+      --brand-2: #e7c65b;
+      --accent: #7e57c2;
+      --danger: #ef4444;
+      --success: #10b981;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; border-radius: calc(var(--radius) - 6px); }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    /* NAV */
+    header { position: sticky; top: 0; z-index: 60; backdrop-filter: saturate(180%) blur(10px); background: rgba(15,17,21,.7); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.5px; }
+    .brand-logo { width:38px; height:38px; border-radius:12px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display:grid; place-items:center; box-shadow: var(--shadow); }
+    .brand-logo span { font-family: 'Playfair Display', serif; font-size: 20px; font-weight:700; color:#151821; }
+
+    .nav-links { display:flex; align-items:center; gap:20px; }
+    .nav-links a { padding:10px 12px; border-radius:12px; color:#dfe3e6; }
+    .nav-links a:hover { background:#1c2130; }
+    .nav-cta { display:flex; align-items:center; gap:10px; }
+    .btn { padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:#1a1f2b; color:#fff; font-weight:600; cursor:pointer; transition:.2s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.brand { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#151821; border:none; }
+
+    /* Mobile menu */
+    .burger { display:none; width:40px; height:40px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:#1a1f2b; align-items:center; justify-content:center; cursor:pointer; }
+    .burger span { width:18px; height:2px; background:#fff; position:relative; display:block; }
+    .burger span::before, .burger span::after { content:''; position:absolute; left:0; width:100%; height:100%; background:#fff; }
+    .burger span::before { top:-6px; }
+    .burger span::after { top:6px; }
+
+    .mobile-panel { display:none; }
+    .mobile-panel.open { display:block; padding: 10px 0 16px; }
+    .mobile-panel a { display:block; padding:10px; border-radius:10px; color:#dfe3e6; }
+    .mobile-panel a:hover { background:#1c2130; }
+
+    /* HERO */
+    .hero { padding: 70px 0 50px; background: radial-gradient(1200px 500px at 80% -10%, rgba(201,162,39,.15), transparent), linear-gradient(180deg, rgba(255,255,255,.02), transparent 40%); }
+    .hero-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap:30px; align-items:center; }
+    .eyebrow { display:inline-block; font-size:12px; letter-spacing:1.2px; opacity:.85; margin-bottom:12px; text-transform:uppercase; color: var(--brand-2); }
+    h1 { font-family:'Playfair Display', serif; font-size: clamp(32px, 5vw, 56px); line-height:1.1; margin: 0 0 14px; }
+    .lead { font-size: 16px; color: var(--muted); margin-bottom: 18px; }
+    .hero-cta { display:flex; gap:12px; flex-wrap:wrap; }
+    .stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:22px; }
+    .stat { background: #141925; padding:14px; border-radius: 16px; text-align:center; border:1px solid rgba(255,255,255,.06); }
+    .stat b { font-size:20px; display:block; }
+    .hero-media { position:relative; }
+    .hero-card { background: #121723; padding:14px; border-radius: var(--radius); border:1px solid rgba(255,255,255,.06); box-shadow: var(--shadow); }
+    .badge { position:absolute; right:-8px; top:-8px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#151821; padding:10px 12px; border-radius: 12px; font-weight:700; box-shadow: var(--shadow); }
+
+    /* SECTION */
+    section { padding: 48px 0; }
+    .section-title { display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom: 18px; }
+    .section-title h2 { font-family:'Playfair Display', serif; margin:0; font-size: clamp(24px, 3.5vw, 34px); }
+    .muted { color: var(--muted); font-size:14px; }
+
+    /* FILTER BAR */
+    .filters { display:flex; gap:10px; flex-wrap:wrap; }
+    .chip { border:1px solid rgba(255,255,255,.08); padding:8px 12px; border-radius: 999px; cursor:pointer; background:#141925; }
+    .chip.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#151821; border:none; }
+    .search { flex:1 1 240px; display:flex; gap:8px; }
+    .search input { width:100%; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:#0f1320; color:#fff; }
+
+    /* GRID */
+    .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; }
+    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr);} .hero-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr);} .nav-links, .nav-cta { display:none; } .burger { display:flex; } }
+    @media (max-width: 460px) { .grid { grid-template-columns: 1fr; } }
+
+    .card { background: var(--card); border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); overflow:hidden; transition:.2s; }
+    .card:hover { transform: translateY(-2px); }
+    .card-body { padding:12px; }
+    .price { font-weight:700; }
+    .pill { font-size:12px; opacity:.8; border:1px solid rgba(255,255,255,.08); padding:4px 8px; border-radius:999px; }
+
+    .actions { display:flex; gap:8px; }
+    .btn.min { padding:8px 10px; font-size: 13px; }
+    .btn.ghost { background:transparent; border:1px dashed rgba(255,255,255,.25); }
+
+    /* ABOUT & TESTIMONIALS */
+    .about { display:grid; grid-template-columns: 1.1fr .9fr; gap:22px; }
+    @media (max-width: 900px){ .about { grid-template-columns: 1fr; } }
+    .about .blob { background: radial-gradient(400px 180px at 20% 20%, rgba(201,162,39,.12), transparent), #121723; border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); padding:18px; }
+
+    .testis { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+    @media (max-width: 900px){ .testis { grid-template-columns: 1fr; } }
+    .testi { background:#121723; border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:16px; }
+    .testi .who { display:flex; align-items:center; gap:10px; margin-top:12px; }
+    .avatar { width:36px; height:36px; border-radius:50%; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#151821; font-weight:800; display:grid; place-items:center; }
+
+    /* CONTACT */
+    .contact { display:grid; grid-template-columns: .9fr 1.1fr; gap:22px; }
+    @media (max-width: 900px){ .contact { grid-template-columns: 1fr; } }
+    form { background:#121723; border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:16px; display:grid; gap:10px; }
+    input, textarea, select { width:100%; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:#0f1320; color:#fff; }
+
+    .contact-card { background:#121723; border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:16px; display:grid; gap:12px; }
+
+    /* FOOTER */
+    footer { padding: 28px 0 60px; color: var(--muted); border-top:1px solid rgba(255,255,255,.06); background: #0e1016; margin-top:40px; }
+    .footer-grid { display:grid; grid-template-columns: 1.2fr .8fr .8fr; gap:16px; }
+    @media (max-width: 900px){ .footer-grid { grid-template-columns: 1fr; } }
+    .socials { display:flex; gap:10px; }
+    .socials a { border:1px solid rgba(255,255,255,.12); padding:8px 10px; border-radius:10px; }
+
+    /* UTILS */
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="SHOP WITH EGO'S BRAND home">
+       >
+        <div>
+          <img src="img/ego logo2.png" alt="">
+          <div class="muted" style="font-size:12px; margin-top:2px;">Female Shoes • Hairs • Slippers</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn" href="#products">Shop Now</a>
+        <a class="btn brand" target="_blank" rel="noopener" href="https://wa.me/2349135417634?text=Hello%20Ego!%20I%20want%20to%20order%20from%20your%20store.%20">Order on WhatsApp</a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Open menu"><span></span></button>
+    </div>
+
+    <div class="container mobile-panel" id="mobilePanel">
+      <a href="#products" onclick="toggleMenu(false)">Products</a>
+      <a href="#about" onclick="toggleMenu(false)">About</a>
+      <a href="#testimonials" onclick="toggleMenu(false)">Reviews</a>
+      <a href="#contact" onclick="toggleMenu(false)">Contact</a>
+      <a class="btn brand" style="margin-top:8px; display:inline-block;" target="_blank" rel="noopener" href="https://wa.me/2349135417634?text=Hello%20Ego!%20I%20want%20to%20order%20from%20your%20store.%20">Order on WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Affordable Luxury • Nigeria-wide Delivery</span>
+        <h1>Step into elegance. Elevate your look.</h1>
+        <p class="lead">Discover premium <b>female shoes</b>, trendy <b>slippers</b>, and quality <b>wigs & hair extensions</b>. Style, comfort and confidence — all in one place.</p>
+        <div class="hero-cta">
+          <a class="btn brand" href="#products">Browse Products</a>
+          <a class="btn" href="#about">Why Choose Us</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>5000+</b><span class="muted">Happy Customers</span></div>
+          <div class="stat"><b>24–72h</b><span class="muted">Fast Delivery</span></div>
+          <div class="stat"><b>7-Day</b><span class="muted">Exchange Policy</span></div>
+        </div>
+      </div>
+      <!-- HERO -->
+<main id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Affordable Luxury • Nigeria-wide Delivery</span>
+      <h1>Step into elegance. Elevate your look.</h1>
+      <p class="lead">Discover premium <b>female shoes</b>, trendy <b>slippers</b>, and quality <b>wigs & hair extensions</b>. Style, comfort and confidence — all in one place.</p>
+      <div class="hero-cta">
+        <a class="btn brand" href="#products">Browse Products</a>
+        <a class="btn" href="#about">Why Choose Us</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5000+</b><span class="muted">Happy Customers</span></div>
+        <div class="stat"><b>24–72h</b><span class="muted">Fast Delivery</span></div>
+        <div class="stat"><b>7-Day</b><span class="muted">Exchange Policy</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <a href="#products" title="See New Arrivals" style="text-decoration:none; display:block; position:relative;">
+        <div class="badge" style="cursor:pointer;">New Arrivals ✨</div>
+        <div class="hero-card" id="heroCarousel">
+          <img alt="Elegant product" src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" />
+        </div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<script>
+  // HERO Carousel
+  const heroImages = [
+    'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1580910051077-632ef2e0d0ee?q=80&w=1200&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1582582429416-c0ea0b8a9ede?q=80&w=1200&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1200&auto=format&fit=crop'
+  ];
+  let currentHeroIndex = 0;
+  const heroImgEl = document.querySelector('#heroCarousel img');
+
+  setInterval(() => {
+    currentHeroIndex = (currentHeroIndex + 1) % heroImages.length;
+    heroImgEl.src = heroImages[currentHeroIndex];
+  }, 3000); // change image every 3 seconds
+</script>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Featured Products</h2>
+          <div class="muted">Browse by category or search. Demo data — replace images & prices with your own.</div>
+        </div>
+        <div class="search">
+          <input id="search" placeholder="Search product name… (e.g., 'stiletto', 'bone straight')" />
+        </div>
+      </div>
+
+      <div class="filters" style="margin-bottom:14px;">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="shoes">Shoes</button>
+        <button class="chip" data-filter="slippers">Slippers</button>
+        <button class="chip" data-filter="hairs">Hairs</button>
+      </div>
+
+      <div class="grid" id="productGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about">
+      <div class="blob">
+        <h2 style="margin-top:0">About SHOP WITH EGO'S BRAND</h2>
+        <p class="muted">At <b>SHOP WITH EGO'S BRAND</b>, we believe every woman deserves to look elegant, stylish, and confident every day. We provide high-quality female shoes, trendy slippers, and premium hair collections that complement every occasion.</p>
+        <ul style="line-height:1.9; margin-top:10px;">
+          <li>Carefully curated products for style and comfort</li>
+          <li>Affordable luxury with quality assurance</li>
+          <li>Customer-centered service & easy exchanges</li>
+          <li>Nigeria-wide delivery – pay on delivery in select locations</li>
+        </ul>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn brand" href="#products">Start Shopping</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2349135417634?text=Hello%20Ego!%20I%20want%20to%20order%20this:%20">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <img alt="Collage: heels, slippers and luxury wig" src="https://images.unsplash.com/photo-1582582429416-c0ea0b8a9ede?q=80&w=1200&auto=format&fit=crop" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>What Customers Say</h2>
+        <span class="muted">Real words, real confidence.</span>
+      </div>
+      <div class="testis">
+        <div class="testi">
+          “The wig quality shocked me — soft and full. Delivery to Enugu was in two days!”
+          <div class="who"><div class="avatar">CN</div><div><b>Chioma N.</b><div class="muted">Wig – Bone Straight 24”</div></div></div>
+        </div>
+        <div class="testi">
+          “These block heels are so comfy. I danced all night at my cousin’s wedding.”
+          <div class="who"><div class="avatar">AO</div><div><b>Amaka O.</b><div class="muted">Shoes – Block Heel</div></div></div>
+        </div>
+        <div class="testi">
+          “Nice slippers for everyday runs. Affordable and stylish. I love it!”
+          <div class="who"><div class="avatar">TO</div><div><b>Tosin O.</b><div class="muted">Slippers – Trend Slide</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact & Orders</h2>
+        <span class="muted">Have a question or want to place an order? Reach us anytime.</span>
+      </div>
+
+      <div class="contact">
+        <div class="contact-card">
+          <div>
+            <b>WhatsApp:</b> <a target="_blank" rel="noopener" href="https://wa.me/2349135417634?text=Hello%20Ego!%20">+234 913 541 7634</a>
+          </div>
+          <div>
+            <b>Instagram:</b> <a target="_blank" rel="noopener" href="https://www.instagram.com/shop_with_egos_brand?igsh=NWdxYWNhYnRua2Jx">@shop_with_egosbrand</a>
+          </div>
+          <div>
+            <b>Facebook:</b> <a target="_blank" rel="noopener" href="https://www.facebook.com/share/15yAhswJiu/">facebook.com/share/15yAhswJiu</a>
+          </div>
+          <div>
+            <b>Address:</b> <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=10+Obilor+Paul+street,+Orji+junction,+Owerri,+Imo">10 Obilor Paul street, Orji junction, Owerri, Imo</a>
+          </div>
+          <div class="muted">Delivery: Lagos (same/next day), Other states 2–4 days. Pay on delivery available in select locations.</div>
+        </div>
+
+        <form id="contactForm" onsubmit="sendMailto(event)">
+          <label>
+            Full Name
+            <input required name="name" placeholder="Your name" />
+          </label>
+          <label>
+            Phone / WhatsApp
+            <input required name="phone" placeholder="0803…" />
+          </label>
+          <label>
+            What are you interested in?
+            <select name="interest">
+              <option value="Shoes">Shoes</option>
+              <option value="Slippers">Slippers</option>
+              <option value="Hairs">Hairs</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <textarea rows="4" name="message" placeholder="Tell us your size, colour, style or hair length…"></textarea>
+          </label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn brand" type="submit">Send Message</button>
+            <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2349135417634?text=Hello%20Ego!%20I%20want%20to%20order%20">Chat on WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px;">
+          <div class="brand-logo"><span>EB</span></div>
+          <div>
+            SHOP WITH EGO'S BRAND
+            <div class="muted" style="font-size:12px; margin-top:2px;">Female Shoes • Hairs • Slippers</div>
+          </div>
+        </div>
+        <p class="muted">We don’t just sell products — we sell confidence, elegance and style.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/shop_with_egos_brand?igsh=NWdxYWNhYnRua2Jx" aria-label="Instagram" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/share/15yAhswJiu/" aria-label="Facebook" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=10+Obilor+Paul+street,+Orji+junction,+Owerri,+Imo" aria-label="Location" target="_blank" rel="noopener">Location</a>
+        </div>
+      </div>
+      <div>
+        <b>Quick Links</b>
+        <div style="display:grid; gap:6px; margin-top:10px;">
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <b>Customer Care</b>
+        <div style="display:grid; gap:6px; margin-top:10px;">
+          <span>Size Guide</span>
+          <span>Delivery & Returns</span>
+          <span>FAQs</span>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="margin-top:18px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+      <span class="muted">© <span id="year"></span> SHOP WITH EGO'S BRAND. All rights reserved.</span>
+      <span class="muted">Made with ❤ in Nigeria.</span>
+    </div>
+  </footer>
+
+  <script>
+    // NAV: mobile toggle
+    const burger = document.getElementById('burger');
+    const mobilePanel = document.getElementById('mobilePanel');
+    function toggleMenu(force){ mobilePanel.classList[force===false?'remove':'toggle']('open'); }
+    burger.addEventListener('click', () => toggleMenu());
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // PRODUCTS DATA (demo) — replace with your products
+    const PRODUCTS = [
+      { id: 1, name: ' – Gold', price: 28500, cat: 'shoes', img: 'img/shoes1.jpeg'},
+      { id: 2, name: 'Block Heels – Nude', price: 24000, cat: 'shoes', img: 'img/shoes3.jpg' },
+      { id: 3, name: 'Hair24”', price: 135000, cat: 'hairs', img: 'img/hair 1.jpeg' },
+      { id: 4, name: 'Bone Straight Wig 18”', price: 78000, cat: 'hairs', img: 'img/bone straight wig.webp' },
+      { id: 5, name: 'Slippers Blue', price: 9500, cat: 'slippers', img: 'img/slippers.jpg' },
+      { id: 6, name: 'Slippers', price: 12500, cat: 'slippers', img: 'img/slippers2.jpg' },
+      { id: 7, name: 'Sneakers', price: 32000, cat: 'shoes', img: 'img/shoes5.avif' },
+      { id: 8, name: 'Hair”', price: 42000, cat: 'hairs', img: 'img/hair 2.jpg' },
+      { id: 9, name: 'Heels ', price: 24000, cat: 'shoes', img: 'img/shoes4.jpg' },
+      { id: 10, name: 'Hair”', price: 68000, cat: 'hairs', img: 'img/hair 3.jpg' },
+    ];
+
+    const grid = document.getElementById('productGrid');
+    const chips = document.querySelectorAll('.chip');
+    const search = document.getElementById('search');
+
+    let state = { filter: 'all', q: '' };
+
+    function formatNaira(n) { return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(n); }
+
+    function render(){
+      grid.innerHTML = '';
+      const q = state.q.toLowerCase();
+      const filtered = PRODUCTS.filter(p => (state.filter==='all' || p.cat===state.filter) && (!q || p.name.toLowerCase().includes(q)));
+
+      if(!filtered.length){
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; padding:16px; text-align:center;">No items found. Try another search.</div>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `
+          <img alt="${p.name}" src="${p.img}" />
+          <div class="card-body">
+            <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
+              <div>
+                <div style="font-weight:700;">${p.name}</div>
+                <div class="muted" style="margin-top:2px; text-transform:capitalize;"><span class="pill">${p.cat}</span></div>
+              </div>
+              <div class="price">${formatNaira(p.price)}</div>
+            </div>
+            <div class="actions" style="margin-top:10px;">
+              <a class="btn min brand" target="_blank" rel="noopener" href="https://wa.me/2349135417634?text=Hello%20Ego!%20I%20want%20to%20order:%20${encodeURIComponent(p.name)}%20-%20${formatNaira(p.price)}">Order</a>
+              <button class="btn min ghost" onclick='alert("Add to wishlist: ${p.name}")'>Wishlist</button>
+            </div>
+          </div>`;
+        grid.appendChild(el);
+      });
+    }
+
+    // filter controls
+    chips.forEach(c => c.addEventListener('click', () => {
+      chips.forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      state.filter = c.dataset.filter;
+      render();
+    }));
+
+    search.addEventListener('input', e => { state.q = e.target.value; render(); });
+
+    render();
+
+    // CONTACT FORM -> mailto
+    function sendMailto(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const subject = `New enquiry – ${fd.get('name')}`;
+      const body = `Name: ${fd.get('name')}%0D%0APhone: ${fd.get('phone')}%0D%0AInterest: ${fd.get('interest')}%0D%0AMessage: ${encodeURIComponent(fd.get('message')||'')}%0D%0A`;
+      window.location.href = `mailto:orders@egosbrand.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    }
+
+    // Expose for inline handler
+    window.sendMailto = sendMailto;
+  </script>
+</body>
+</html>
